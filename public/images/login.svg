@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" width="460" height="420" role="img" aria-label="Secure login illustration">
+  <!-- Soft background shape -->
+  <path d="M70 250c-30-90 40-190 150-200s200 40 210 140-60 190-170 200S100 340 70 250z" fill="#FFF1EE"/>
+
+  <!-- Decorative swirl lines -->
+  <path d="M40 150c20-40 70-50 90-20s-10 70 20 90 70-10 80 20" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M120 395c60-10 120-40 170-90" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M294 296l12 4-8 9z" fill="none" stroke="#151515" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="114" cy="398" r="3.5" fill="none" stroke="#151515" stroke-width="1.5"/>
+  <circle cx="58" cy="206" r="3.5" fill="none" stroke="#151515" stroke-width="1.5"/>
+
+  <!-- Sparkles -->
+  <g stroke="#151515" stroke-width="1.5" stroke-linecap="round">
+    <path d="M405 92v8M405 108v8M393 104h8M409 104h8"/>
+    <path d="M36 98v6M36 110v6M27 107h6M39 107h6"/>
+    <path d="M410 300v6M410 312v6M401 309h6M413 309h6"/>
+  </g>
+
+  <!-- Outline gears (bottom left) -->
+  <g transform="translate(78 318)">
+    <circle r="34" fill="none" stroke="#FF3811" stroke-width="9" stroke-dasharray="8.9 8.9"/>
+    <circle r="29" fill="#fff" stroke="#FF3811" stroke-width="2"/>
+    <circle r="12" fill="none" stroke="#FF3811" stroke-width="2"/>
+  </g>
+  <g transform="translate(92 248)">
+    <circle r="22" fill="none" stroke="#FF3811" stroke-width="7" stroke-dasharray="6.9 6.9"/>
+    <circle r="18.5" fill="#fff" stroke="#FF3811" stroke-width="2"/>
+    <circle r="7" fill="none" stroke="#FF3811" stroke-width="2"/>
+  </g>
+
+  <!-- Keypad device: orange side, then body -->
+  <rect x="164" y="52" width="180" height="300" rx="14" fill="#FF3811"/>
+  <rect x="150" y="40" width="180" height="300" rx="14" fill="#fff" stroke="#151515" stroke-width="3"/>
+
+  <!-- Password screen -->
+  <rect x="172" y="62" width="136" height="58" rx="6" fill="#fff" stroke="#151515" stroke-width="2.5"/>
+  <g fill="#151515">
+    <circle cx="200" cy="91" r="6"/><circle cx="220" cy="91" r="6"/><circle cx="240" cy="91" r="6"/>
+    <circle cx="260" cy="91" r="6"/><circle cx="280" cy="91" r="6"/>
+  </g>
+
+  <!-- Keys -->
+  <g fill="#fff" stroke="#151515" stroke-width="2.5">
+    <rect x="182" y="138" width="32" height="26" rx="5"/><rect x="224" y="138" width="32" height="26" rx="5"/><rect x="266" y="138" width="32" height="26" rx="5"/>
+    <rect x="182" y="172" width="32" height="26" rx="5"/><rect x="266" y="172" width="32" height="26" rx="5"/>
+    <rect x="182" y="206" width="32" height="26" rx="5"/><rect x="224" y="206" width="32" height="26" rx="5"/><rect x="266" y="206" width="32" height="26" rx="5"/>
+    <rect x="182" y="240" width="32" height="26" rx="5"/><rect x="224" y="240" width="32" height="26" rx="5"/><rect x="266" y="240" width="32" height="26" rx="5"/>
+  </g>
+  <!-- The key being pressed -->
+  <rect x="224" y="172" width="32" height="26" rx="5" fill="#FF3811" stroke="#151515" stroke-width="2.5"/>
+
+  <!-- Card slot -->
+  <rect x="212" y="282" width="56" height="44" rx="6" fill="#fff" stroke="#151515" stroke-width="2.5"/>
+  <rect x="232" y="293" width="16" height="16" rx="2" fill="#151515"/>
+
+  <!-- Padlock badge -->
+  <circle cx="112" cy="112" r="44" fill="#FF3811"/>
+  <path d="M97 108v-12a15 15 0 0 1 30 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="90" y="106" width="44" height="34" rx="6" fill="#fff"/>
+  <circle cx="112" cy="119" r="5" fill="#FF3811"/>
+  <rect x="109.5" y="121" width="5" height="10" rx="2" fill="#FF3811"/>
+
+  <!-- Shield with check -->
+  <circle cx="380" cy="190" r="36" fill="#fff" stroke="#151515" stroke-width="2.5"/>
+  <path d="M380 166c7 5 14 7 20 7v13c0 13-9 21-20 25-11-4-20-12-20-25v-13c6 0 13-2 20-7z" fill="#FF3811"/>
+  <path d="M371 189l7 7 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Solid gear (bottom right) -->
+  <g transform="translate(372 352)">
+    <circle r="20" fill="none" stroke="#151515" stroke-width="8" stroke-dasharray="6.3 6.3"/>
+    <circle r="16" fill="#151515"/>
+    <circle r="6.5" fill="#fff"/>
+  </g>
+</svg>
