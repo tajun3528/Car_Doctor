@@ -17,4 +17,5 @@ export default [
     route("contact", "routes/contact.tsx"),
     route("appointment", "routes/appointment.tsx"),
   ]),
+  route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
