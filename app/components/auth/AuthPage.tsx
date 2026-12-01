@@ -1,5 +1,5 @@
-import type { FormEvent, InputHTMLAttributes, ReactNode } from "react";
-import { Link } from "react-router";
+import type { InputHTMLAttributes, ReactNode } from "react";
+import { Form, Link, useNavigation } from "react-router";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import Container from "~/components/ui/Container";
@@ -34,9 +34,10 @@ type Props = {
   /** Text on the submit button, also used in "Or {action} with". */
   action: string;
   children: ReactNode;
-  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
-  successMessage?: string;
-  showSuccess?: boolean;
+  /** Error from the action, shown above the button. */
+  error?: string;
+  /** Where to go after logging in / signing up. */
+  redirectTo?: string;
   footer: { text: string; linkLabel: string; to: string };
 };
 
@@ -44,12 +45,13 @@ export default function AuthPage({
   title,
   action,
   children,
-  onSubmit,
-  successMessage,
-  showSuccess,
+  error,
+  redirectTo = "/",
   footer,
 }: Props) {
   const illustration = useImageFailed();
+  const navigation = useNavigation();
+  const submitting = navigation.state === "submitting";
 
   return (
     <div className="min-h-screen bg-white">
@@ -73,22 +75,24 @@ export default function AuthPage({
           <div className="mx-auto w-full max-w-125 rounded-[10px] border border-card-border px-6 py-12 sm:px-15 sm:py-15">
             <h1 className="text-center text-4xl font-semibold text-dark/80">{title}</h1>
 
-            <form onSubmit={onSubmit} className="mt-10 space-y-6">
+            <Form method="post" className="mt-10 space-y-6">
+              <input type="hidden" name="redirectTo" value={redirectTo} />
               {children}
+
+              {error && (
+                <p role="alert" className="rounded-[10px] bg-primary/10 px-4 py-3 text-base font-medium text-primary">
+                  {error}
+                </p>
+              )}
 
               <button
                 type="submit"
-                className="w-full rounded-[10px] bg-primary py-4 text-lg font-semibold text-white transition hover:bg-primary/90"
+                disabled={submitting}
+                className="w-full rounded-[10px] bg-primary py-4 text-lg font-semibold text-white transition hover:bg-primary/90 disabled:opacity-70"
               >
-                {action}
+                {submitting ? "Please wait..." : action}
               </button>
-
-              {showSuccess && successMessage && (
-                <p className="text-center text-base font-medium text-green-600">
-                  {successMessage}
-                </p>
-              )}
-            </form>
+            </Form>
 
             <p className="mt-8 text-center text-lg font-medium text-dark/80">
               Or {action} with
@@ -108,7 +112,9 @@ export default function AuthPage({
 
             <p className="mt-12 text-center text-lg text-body">
               {footer.text}{" "}
-              <Link to={footer.to} className="font-semibold text-primary hover:underline">
+              <Link
+                to={redirectTo === "/" ? footer.to : `${footer.to}?redirectTo=${encodeURIComponent(redirectTo)}`}
+                className="font-semibold text-primary hover:underline">
                 {footer.linkLabel}
               </Link>
             </p>

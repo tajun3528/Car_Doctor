@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, User as UserIcon, X } from "lucide-react";
 import Container from "~/components/ui/Container";
 import Button from "~/components/ui/Button";
+import LogoutButton from "~/components/layout/LogoutButton";
+import { useUser } from "~/lib/useUser";
 
 const links = [
   { label: "Home", to: "/" },
@@ -14,6 +16,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const user = useUser();
 
   return (
     <header className="bg-white">
@@ -41,6 +44,18 @@ export default function Navbar() {
           <button aria-label="Search" className="text-dark/80 hover:text-primary">
             <Search size={24} />
           </button>
+          {user ? (
+            <LogoutButton className="hidden text-lg font-semibold text-dark/80 transition-colors hover:text-primary sm:block" />
+          ) : (
+            <Link
+              to="/login"
+              aria-label="Login"
+              title="Login"
+              className="hidden text-dark/80 hover:text-primary sm:block"
+            >
+              <UserIcon size={24} />
+            </Link>
+          )}
           <Button variant="outline" to="/appointment" className="hidden sm:inline-flex">
             Appointment
           </Button>
@@ -56,7 +71,7 @@ export default function Navbar() {
 
       {open && (
         <nav className="border-t border-card-border lg:hidden">
-          <Container className="flex flex-col gap-4 py-5">
+          <Container className="flex flex-col items-start gap-4 py-5">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -67,6 +82,17 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
+            {user ? (
+              <LogoutButton className="text-lg font-semibold text-dark/80 sm:hidden" />
+            ) : (
+              <NavLink
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="text-lg font-semibold text-dark/80 sm:hidden"
+              >
+                Login
+              </NavLink>
+            )}
             <Button variant="outline" to="/appointment" className="sm:hidden">
               Appointment
             </Button>

@@ -1,45 +1,40 @@
-import { useState } from "react";
+import { Form, Link } from "react-router";
 import { ArrowRight, Download, FileText } from "lucide-react";
 import Button from "~/components/ui/Button";
-
-const services = [
-  "Full Car Repair",
-  "Engine Repair",
-  "Automatic Services",
-  "Engine Oil Change",
-  "Battery Change",
-];
+import { formatPrice } from "~/lib/format";
+import type { Service } from "~/lib/types";
 
 const downloads = [
   { title: "Our Brochure", href: "/files/brochure.pdf" },
   { title: "Company Details", href: "/files/company-details.pdf" },
 ];
 
-export default function ServiceSidebar() {
-  const [active, setActive] = useState(0);
+type Props = { services: Service[]; current: Service };
 
+export default function ServiceSidebar({ services, current }: Props) {
   return (
     <aside className="space-y-8">
       {/* Services list */}
       <div className="rounded-xl bg-soft p-8">
         <h3 className="text-3xl font-bold text-dark">Services</h3>
         <ul className="mt-6 space-y-3">
-          {services.map((s, i) => {
-            const isActive = i === active;
+          {services.map((s) => {
+            const isActive = s.id === current.id;
             return (
-              <li key={s}>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
+              <li key={s.id}>
+                <Link
+                  to={`/services/${s.id}`}
+                  preventScrollReset
+                  aria-current={isActive ? "page" : undefined}
                   className={`flex w-full items-center justify-between rounded-md px-5 py-4 text-left text-lg font-semibold transition-colors ${
                     isActive
                       ? "bg-primary text-white"
                       : "bg-white text-dark/80 hover:text-primary"
                   }`}
                 >
-                  {s}
+                  {s.name}
                   <ArrowRight size={20} />
-                </button>
+                </Link>
               </li>
             );
           })}
@@ -92,11 +87,22 @@ export default function ServiceSidebar() {
         <div className="h-12" />
       </div>
 
-      {/* Price + checkout */}
+      {/* Price + add to cart (posts to the /cart route, which then shows the cart) */}
       <div>
-        <p className="text-3xl font-bold text-dark">Price $250.00</p>
-        <Button to="/appointment" className="mt-5 w-full">
-          Proceed Checkout
+        <p className="text-3xl font-bold text-dark">Price {formatPrice(current.price)}</p>
+        <Form method="post" action="/cart" className="mt-5">
+          <input type="hidden" name="intent" value="add" />
+          <input type="hidden" name="itemType" value="service" />
+          <input type="hidden" name="itemId" value={current.id} />
+          <button
+            type="submit"
+            className="inline-flex w-full items-center justify-center rounded-md border border-primary bg-primary px-6 py-3.5 text-lg font-semibold text-white transition-colors hover:bg-primary/90"
+          >
+            Add to Cart
+          </button>
+        </Form>
+        <Button to="/appointment" variant="outline" className="mt-3 w-full">
+          Book an Appointment
         </Button>
       </div>
     </aside>

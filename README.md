@@ -1,3 +1,17 @@
+# Car Doctor
+
+## Running with the backend
+
+Data, login, the cart and orders come from the Express + MongoDB API in `../car-doctor-server`.
+
+1. Set up and start the API (see `../car-doctor-server/README.md`), which runs on <http://localhost:5000>.
+2. Optional: copy `.env.example` to `.env` here to change `API_URL` or set `SESSION_SECRET` (required in production).
+3. Start this app with `npm run dev`.
+
+Pages call the API from their server-side loaders and actions (`app/lib/api.server.ts`), so the browser never talks to the API directly. Login state is kept in an httpOnly session cookie (`app/lib/session.server.ts`).
+
+---
+
 # Welcome to React Router!
 
 A modern, production-ready template for building full-stack React applications using React Router.

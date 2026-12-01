@@ -1,19 +1,14 @@
 import Container from "~/components/ui/Container";
 import SectionHeading from "~/components/ui/SectionHeading";
 import Button from "~/components/ui/Button";
+import EmptyNotice from "~/components/ui/EmptyNotice";
 import ProductCard from "./ProductCard";
 import { SUBTITLE } from "~/lib/constants";
+import { formatPrice } from "~/lib/format";
+import type { Product } from "~/lib/types";
 
-const products = [
-  { name: "Car Engine Plug", price: "$20.00", image: "/images/product-1.jpg" },
-  { name: "Car Air Filter", price: "$20.00", image: "/images/product-2.jpg" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-3.jpg" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-4.jpg" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-5.jpg" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-6.jpg" },
-];
-
-export default function Products() {
+/** `products` is null when the API couldn't be reached. */
+export default function Products({ products }: { products: Product[] | null }) {
   return (
     <section className="py-20 lg:py-[130px]">
       <Container>
@@ -22,11 +17,15 @@ export default function Products() {
           title="Browse Our Products"
           subtitle={SUBTITLE}
         />
-        <div className="grid gap-[30px] md:grid-cols-2 lg:grid-cols-3">
-          {products.map((p, i) => (
-            <ProductCard key={i} {...p} />
-          ))}
-        </div>
+        {products && products.length > 0 ? (
+          <div className="grid gap-[30px] md:grid-cols-2 lg:grid-cols-3">
+            {products.map((p) => (
+              <ProductCard key={p.id} id={p.id} name={p.name} price={formatPrice(p.price)} image={p.image} />
+            ))}
+          </div>
+        ) : (
+          <EmptyNotice unavailable={products === null} emptyText="No products yet." />
+        )}
         <div className="mt-16 text-center">
           <Button variant="outline" to="/products">
             More Products

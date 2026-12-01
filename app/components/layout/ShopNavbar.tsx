@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Container from "~/components/ui/Container";
+import LogoutButton from "~/components/layout/LogoutButton";
+import { useUser } from "~/lib/useUser";
 
 type NavItem = { label: string; to: string };
 
@@ -24,9 +26,14 @@ type Props = {
 };
 
 const iconCls = "text-dark/80 transition-colors hover:text-primary";
+const linkCls = "text-base font-medium transition-colors hover:text-primary";
 
 export default function ShopNavbar({ links = shopLinks, showIcons = true }: Props) {
   const [open, setOpen] = useState(false);
+  const user = useUser();
+  // When logged in, "Login" is replaced by a Logout button.
+  const visibleLinks = user ? links.filter((l) => l.to !== "/login") : links;
+  const showLogout = Boolean(user);
 
   return (
     <header className="bg-white">
@@ -37,25 +44,29 @@ export default function ShopNavbar({ links = shopLinks, showIcons = true }: Prop
 
         <div className="flex items-center gap-10">
           <nav className="hidden items-center gap-11 md:flex">
-            {links.map((l) => (
+            {visibleLinks.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) =>
-                  `text-base font-medium transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-dark/80"
-                  }`
+                  `${linkCls} ${isActive ? "text-primary" : "text-dark/80"}`
                 }
               >
                 {l.label}
               </NavLink>
             ))}
+            {showLogout && <LogoutButton className={`${linkCls} text-dark/80`} />}
           </nav>
 
           <div className="flex items-center gap-5">
             {showIcons && (
               <>
-                <Link to="/login" aria-label="Account" className={`hidden sm:block ${iconCls}`}>
+                <Link
+                  to={user ? "/order-review" : "/login"}
+                  aria-label={user ? `${user.name}'s orders` : "Login"}
+                  title={user ? user.name : "Login"}
+                  className={`hidden sm:block ${iconCls}`}
+                >
                   <User size={20} />
                 </Link>
                 <button type="button" aria-label="Search" className={`hidden sm:block ${iconCls}`}>
@@ -83,8 +94,8 @@ export default function ShopNavbar({ links = shopLinks, showIcons = true }: Prop
 
       {open && (
         <nav className="border-t border-card-border md:hidden">
-          <Container className="flex flex-col gap-4 py-5">
-            {links.map((l) => (
+          <Container className="flex flex-col items-start gap-4 py-5">
+            {visibleLinks.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
@@ -94,15 +105,16 @@ export default function ShopNavbar({ links = shopLinks, showIcons = true }: Prop
                 {l.label}
               </NavLink>
             ))}
-            {showIcons && (
+            {showIcons && !user && (
               <NavLink
                 to="/login"
                 onClick={() => setOpen(false)}
                 className="text-lg font-medium text-dark/80 sm:hidden"
               >
-                Account
+                Login
               </NavLink>
             )}
+            {showLogout && <LogoutButton className="text-lg font-medium text-dark/80" />}
           </Container>
         </nav>
       )}
