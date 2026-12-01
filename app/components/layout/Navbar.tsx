@@ -19,7 +19,7 @@ export default function Navbar() {
     <header className="bg-white">
       <Container className="flex items-center justify-between py-6 lg:py-10">
         <Link to="/" className="shrink-0">
-          <img src="/images/logo.png" alt="Car Doctor" className="h-[90px] w-auto" />
+          <img src="/images/logo.png" alt="Car Doctor" className="h-22.5 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-10 lg:flex">
@@ -35,7 +35,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <Link to="/checkout" aria-label="Cart" className="text-dark/80 hover:text-primary">
+          <Link to="/cart" aria-label="Cart" className="text-dark/80 hover:text-primary">
             <ShoppingBag size={24} />
           </Link>
           <button aria-label="Search" className="text-dark/80 hover:text-primary">

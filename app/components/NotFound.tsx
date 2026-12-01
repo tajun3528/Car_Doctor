@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router";
-import { Menu, X } from "lucide-react";
-import Container from "~/components/ui/Container";
+import { Link } from "react-router";
+import ShopNavbar, { shopLinks } from "~/components/layout/ShopNavbar";
 
-const links = [
-  { label: "Order", to: "/checkout" },
-  { label: "Order Review", to: "/order-review" },
-  { label: "Manage Inventory", to: "/add-service" },
-  { label: "Login", to: "/login" },
-];
+const links = [...shopLinks, { label: "Login", to: "/login" }];
 
 export default function NotFound() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -23,50 +16,7 @@ export default function NotFound() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <header>
-        <Container className="flex items-center justify-between py-8">
-          <Link to="/" className="shrink-0">
-            <img src="/images/logo.png" alt="Car Doctor" className="h-17.5 w-auto" />
-          </Link>
-
-          <nav className="hidden items-center gap-11 md:flex">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className="text-base font-medium text-dark/80 transition-colors hover:text-primary"
-              >
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <button
-            aria-label="Toggle menu"
-            className="md:hidden"
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </Container>
-
-        {menuOpen && (
-          <nav className="border-t border-card-border md:hidden">
-            <Container className="flex flex-col gap-4 py-5">
-              {links.map((l) => (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-lg font-medium text-dark/80"
-                >
-                  {l.label}
-                </NavLink>
-              ))}
-            </Container>
-          </nav>
-        )}
-      </header>
+      <ShopNavbar links={links} showIcons={false} />
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 pb-20 pt-10 text-center">
         <h1 className="sr-only">Page not found</h1>

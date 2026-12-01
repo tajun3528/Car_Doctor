@@ -17,5 +17,8 @@ export default [
     route("contact", "routes/contact.tsx"),
     route("appointment", "routes/appointment.tsx"),
   ]),
+  layout("components/layout/ShopLayout.tsx", [
+    route("cart", "routes/cart.tsx"),
+  ]),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
