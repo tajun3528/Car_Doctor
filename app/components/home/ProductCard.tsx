@@ -7,7 +7,7 @@ export default function ProductCard({ name, price, image }: Props) {
   return (
     <article className="group rounded-xl border border-card-border bg-white p-[30px] text-center transition hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
       <div className="relative flex h-[270px] items-center justify-center rounded-lg bg-soft">
-        <img src={image} alt={name} className="max-h-[200px] max-w-[70%] object-contain" />
+        <img src={image} alt={name} className="max-h-[200px] max-w-[70%] rounded-md object-contain" />
         <button
           aria-label={`Add ${name} to cart`}
           className="absolute right-4 top-4 flex size-[66px] items-center justify-center rounded-lg bg-white text-primary opacity-0 transition group-hover:opacity-100"

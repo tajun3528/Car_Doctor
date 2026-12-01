@@ -5,12 +5,12 @@ import ProductCard from "./ProductCard";
 import { SUBTITLE } from "~/lib/constants";
 
 const products = [
-  { name: "Car Engine Plug", price: "$20.00", image: "/images/product-1.png" },
-  { name: "Car Air Filter", price: "$20.00", image: "/images/product-2.png" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-3.png" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-4.png" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-5.png" },
-  { name: "Cools Led Light", price: "$20.00", image: "/images/product-6.png" },
+  { name: "Car Engine Plug", price: "$20.00", image: "/images/product-1.jpg" },
+  { name: "Car Air Filter", price: "$20.00", image: "/images/product-2.jpg" },
+  { name: "Cools Led Light", price: "$20.00", image: "/images/product-3.jpg" },
+  { name: "Cools Led Light", price: "$20.00", image: "/images/product-4.jpg" },
+  { name: "Cools Led Light", price: "$20.00", image: "/images/product-5.jpg" },
+  { name: "Cools Led Light", price: "$20.00", image: "/images/product-6.jpg" },
 ];
 
 export default function Products() {
