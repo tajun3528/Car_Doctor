@@ -10,6 +10,8 @@ export default [
     index("routes/home.tsx"),
     route("about", "routes/about.tsx"),
     route("services", "routes/services.tsx"),
+    route("add-service", "routes/add-service.tsx"),
+    route("checkout", "routes/checkout.tsx"),
     route("products", "routes/products.tsx"),
     route("blog", "routes/blog.tsx"),
     route("contact", "routes/contact.tsx"),

@@ -35,9 +35,9 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <button aria-label="Cart" className="text-dark/80 hover:text-primary">
+          <Link to="/checkout" aria-label="Cart" className="text-dark/80 hover:text-primary">
             <ShoppingBag size={24} />
-          </button>
+          </Link>
           <button aria-label="Search" className="text-dark/80 hover:text-primary">
             <Search size={24} />
           </button>
