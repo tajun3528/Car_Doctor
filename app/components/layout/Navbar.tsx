@@ -19,7 +19,7 @@ export default function Navbar() {
     <header className="bg-white">
       <Container className="flex items-center justify-between py-6 lg:py-10">
         <Link to="/" className="shrink-0">
-          <img src="/images/logo.png" alt="Car Doctor" className="h-22.5 w-auto" />
+          <img src="/images/logo.svg" alt="Car Doctor" className="h-22.5 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-10 lg:flex">

@@ -76,7 +76,7 @@ export default function ServiceSidebar() {
 
       {/* Help card */}
       <div className="rounded-xl bg-dark px-8 pb-0 pt-10 text-center text-white">
-        <img src="/images/logo-white.png" alt="Car Doctor" className="mx-auto h-[90px] w-auto" />
+        <img src="/images/logo-white.svg" alt="Car Doctor" className="mx-auto h-[90px] w-auto" />
         <p className="mt-6 text-2xl font-bold">Need Help? We Are Here To Help You</p>
         <div className="-mb-12 mt-8 rounded-xl bg-white px-6 py-8 text-dark shadow-lg">
           <p className="text-xl font-bold">

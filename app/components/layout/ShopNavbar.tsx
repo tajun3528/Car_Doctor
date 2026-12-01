@@ -32,7 +32,7 @@ export default function ShopNavbar({ links = shopLinks, showIcons = true }: Prop
     <header className="bg-white">
       <Container className="flex items-center justify-between gap-6 py-8">
         <Link to="/" className="shrink-0">
-          <img src="/images/logo.png" alt="Car Doctor" className="h-17.5 w-auto" />
+          <img src="/images/logo.svg" alt="Car Doctor" className="h-17.5 w-auto" />
         </Link>
 
         <div className="flex items-center gap-10">

@@ -40,7 +40,7 @@ export default function Footer() {
     <footer className="bg-dark text-white">
       <Container className="grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
-          <img src="/images/logo-white.png" alt="Car Doctor" className="h-[90px] w-auto" />
+          <img src="/images/logo-white.svg" alt="Car Doctor" className="h-[90px] w-auto" />
           <p className="mt-6 max-w-[340px] text-lg leading-8 text-white/80">
             Edwin Diaz is a software and web technologies engineer, a life coach
             trainer who is also a serial .
