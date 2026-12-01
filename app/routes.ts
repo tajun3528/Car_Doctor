@@ -20,5 +20,7 @@ export default [
   layout("components/layout/ShopLayout.tsx", [
     route("cart", "routes/cart.tsx"),
   ]),
+  route("login", "routes/login.tsx"),
+  route("signup", "routes/signup.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

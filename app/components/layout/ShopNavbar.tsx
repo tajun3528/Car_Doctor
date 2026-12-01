@@ -11,6 +11,12 @@ export const shopLinks: NavItem[] = [
   { label: "Manage Inventory", to: "/add-service" },
 ];
 
+/** Shop links plus Login, for pages without the icon set (404, login). */
+export const shopLinksWithLogin: NavItem[] = [
+  ...shopLinks,
+  { label: "Login", to: "/login" },
+];
+
 type Props = {
   links?: NavItem[];
   /** Show the account / search / wishlist / cart icons on the right. */

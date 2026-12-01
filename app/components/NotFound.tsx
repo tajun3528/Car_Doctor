@@ -1,27 +1,18 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import ShopNavbar, { shopLinks } from "~/components/layout/ShopNavbar";
-
-const links = [...shopLinks, { label: "Login", to: "/login" }];
+import ShopNavbar, { shopLinksWithLogin } from "~/components/layout/ShopNavbar";
+import { useImageFailed } from "~/lib/useImageFailed";
 
 export default function NotFound() {
-  const [imgFailed, setImgFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  // The image can fail before hydration, when onError isn't attached yet.
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setImgFailed(true);
-  }, []);
+  const img = useImageFailed();
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <ShopNavbar links={links} showIcons={false} />
+      <ShopNavbar links={shopLinksWithLogin} showIcons={false} />
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 pb-20 pt-10 text-center">
         <h1 className="sr-only">Page not found</h1>
 
-        {imgFailed ? (
+        {img.failed ? (
           <p
             aria-hidden="true"
             className="text-[140px] font-extrabold leading-none text-primary sm:text-[220px]"
@@ -30,10 +21,10 @@ export default function NotFound() {
           </p>
         ) : (
           <img
-            ref={imgRef}
+            ref={img.ref}
             src="/images/404.png"
             alt="404 — page not found"
-            onError={() => setImgFailed(true)}
+            onError={img.onError}
             className="w-full max-w-162.5"
           />
         )}
